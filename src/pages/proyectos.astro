@@ -3,13 +3,33 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { PAGE_META } from '@/data/metadata';
 import { ROUTES } from '@/data/routes';
 import { projects } from '@/data/projects';
+import LinkButton from '@/components/ui/LinkButton.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Card from '@/components/ui/Card.astro';
 ---
 
 <BaseLayout title={PAGE_META.projects.title} description={PAGE_META.projects.description} pathname={ROUTES.projects}>
-  <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
     <SectionHeading eyebrow="Obra real" title="Proyectos" description="Galería de instalaciones pensada para demostrar resultado y calidad antes del contacto." />
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Por que importa esta pagina</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Ver el material instalado reduce mas riesgo que cualquier promesa comercial.</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          Esta galeria existe para mover al visitante desde una idea abstracta hacia una lectura mas concreta: escala, reflejo, textura y presencia del material cuando ya forma parte del espacio final.
+        </p>
+      </Card>
+      <Card class="p-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Despues de revisar</p>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)]">
+          Si una instalacion ya te acerca a lo que imaginas, vuelve al catalogo para encontrar la familia correcta o entra a contacto para abrir una conversacion directa con esa referencia visual en mente.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={ROUTES.materials} variant="secondary">Ir al catalogo</LinkButton>
+          <LinkButton href={ROUTES.contact} variant="primary">Hablar con el equipo</LinkButton>
+        </div>
+      </Card>
+    </div>
     <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {projects.map((project) => (
         <Card class="overflow-hidden">

@@ -4,30 +4,103 @@ import { business } from '@/data/business';
 import { PAGE_META } from '@/data/metadata';
 import { ROUTES } from '@/data/routes';
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import LinkButton from '@/components/ui/LinkButton.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Card from '@/components/ui/Card.astro';
+
+const whatsappHref = buildWhatsAppUrl(business.whatsappNumber, buildGeneralInquiryMessage());
+const phoneHref = `tel:${business.phone.replace(/\s+/g, '')}`;
 ---
 
 <BaseLayout
   title={PAGE_META.contact.title}
   description={PAGE_META.contact.description}
   pathname={ROUTES.contact}
-  whatsappHref={buildWhatsAppUrl(business.whatsappNumber, buildGeneralInquiryMessage())}
+  whatsappHref={whatsappHref}
 >
-  <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
     <SectionHeading eyebrow="Contacto" title="Contacto" description="Canal directo por WhatsApp, teléfono y formulario de respaldo." />
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Canal principal</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">WhatsApp sigue siendo la via mas rapida para aterrizar material, acabado y disponibilidad.</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          Si ya viste una familia o un material, escribe de inmediato. Si todavia estas comparando, tambien sirve: la conversacion existe para ayudarte a reducir opciones, no solo para cerrar una decision ya tomada.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={whatsappHref} target="_blank" rel="noreferrer" variant="primary">Abrir WhatsApp</LinkButton>
+          <LinkButton href={phoneHref} variant="secondary">Llamar ahora</LinkButton>
+        </div>
+      </Card>
+      <Card class="p-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Si prefieres llegar con una solicitud mas estructurada</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Prepara estos datos antes de escribir.</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-6 text-[color:var(--color-stone)]">
+          <li>Nombre y empresa o despacho, si aplica.</li>
+          <li>Material o familia de interes.</li>
+          <li>Aplicacion probable: cocina, bano, fachada, piso o muro.</li>
+          <li>Ciudad, volumen aproximado o etapa del proyecto.</li>
+        </ul>
+      </Card>
+    </div>
+
     <div class="mt-8 grid gap-6 md:grid-cols-3">
       <Card class="p-6">
         <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">WhatsApp</p>
         <p class="mt-3 text-lg">{business.whatsappNumber}</p>
+        <div class="mt-4">
+          <LinkButton href={whatsappHref} target="_blank" rel="noreferrer" size="sm" variant="primary">Escribir</LinkButton>
+        </div>
       </Card>
       <Card class="p-6">
         <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Teléfono</p>
         <p class="mt-3 text-lg">{business.phone}</p>
+        <div class="mt-4">
+          <LinkButton href={phoneHref} size="sm" variant="secondary">Llamar</LinkButton>
+        </div>
       </Card>
       <Card class="p-6">
         <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Horario</p>
         <p class="mt-3 text-lg">{business.hours}</p>
+        <p class="mt-2 text-sm text-[color:var(--color-stone)]">Respuesta comercial dentro del horario activo.</p>
+      </Card>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Ubicacion</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Direccion y presencia comercial.</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">{business.address}</p>
+        <p class="mt-3 text-sm leading-7 text-[color:var(--color-stone)]">Si la visita presencial o el punto exacto aun no esta confirmado, la conversacion por WhatsApp sigue siendo la via principal para coordinar siguiente paso.</p>
+      </Card>
+
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Ruta de requerimiento escrito</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Formulario de contacto</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          Esta pagina tambien funciona como destino para quien prefiere llegar con una solicitud escrita y mas estructurada. La version interactiva del formulario se conecta en la siguiente etapa; por ahora, usa este checklist y abre conversacion con esa informacion lista.
+        </p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" for="contact-name">Nombre</label>
+            <input id="contact-name" type="text" placeholder="Tu nombre" class="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm text-[color:var(--color-charcoal)]" readonly />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" for="contact-company">Empresa o despacho</label>
+            <input id="contact-company" type="text" placeholder="Opcional" class="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm text-[color:var(--color-charcoal)]" readonly />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" for="contact-material">Material o familia</label>
+            <input id="contact-material" type="text" placeholder="Ej. Blancos / Carrara Selecto" class="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm text-[color:var(--color-charcoal)]" readonly />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" for="contact-city">Ciudad o proyecto</label>
+            <input id="contact-city" type="text" placeholder="Ej. Monterrey / Cocina residencial" class="mt-2 w-full rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-sm text-[color:var(--color-charcoal)]" readonly />
+          </div>
+        </div>
+        <div class="mt-6">
+          <LinkButton href={whatsappHref} target="_blank" rel="noreferrer" variant="primary">Enviar por WhatsApp</LinkButton>
+        </div>
       </Card>
     </div>
   </section>

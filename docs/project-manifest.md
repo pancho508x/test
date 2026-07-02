@@ -15,9 +15,17 @@ Single-page operational snapshot of current project state for any incoming AI or
 - Documentation system is now the operating source of truth.
 
 ## Current Build Focus
-- Phase 1 foundation hardening is in progress.
-- Global styles have been split into token, animation, and utility layers.
-- Shared domain data types have been centralized for safer refactors.
+- Phases 1 and 2 are complete at the current implementation level.
+- Phase 3 core page experience is complete at the current implementation level across homepage, catalog hub, family pages, material detail pages, about, projects, and contact.
+- The next active phase is platform hardening: SEO/schema, analytics instrumentation, and accessibility/performance validation.
+
+## Current Implementation Snapshot
+- Shared route, metadata, and SEO helpers are in place.
+- Shared UI primitives are in place for buttons, links, cards, and stats.
+- Homepage conversion path has been upgraded from scaffold to a real browse-and-contact flow.
+- Catalog hub and family pages now provide browse context and direct CTA paths.
+- Material detail pages now have stronger CTA hierarchy, gallery framing, and defensive specs rendering.
+- About, projects, and contact pages now provide fuller trust, proof, and fallback conversion structure.
 
 ## Required Experience Pillars
 1. Trust: show quality, legitimacy, and real-world project proof.
