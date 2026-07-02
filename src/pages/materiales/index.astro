@@ -16,7 +16,7 @@ const whatsappHref = buildWhatsAppUrl(business.whatsappNumber, buildGeneralInqui
 
 <BaseLayout title={PAGE_META.materials.title} description={PAGE_META.materials.description} pathname={ROUTES.materials}>
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
-    <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+    <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start" data-motion-reveal>
       <div>
     <SectionHeading eyebrow="Catálogo" title="Materiales" description="Explora las familias principales y entra a la página indexable de cada una." />
         <p class="mt-6 max-w-2xl text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
@@ -38,7 +38,7 @@ const whatsappHref = buildWhatsAppUrl(business.whatsappNumber, buildGeneralInqui
         </ul>
       </Card>
     </div>
-    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4" data-motion-reveal>
       {families.map((family) => <FamilyCard family={family} materialCount={materialsByFamily[family.slug].length} />)}
     </div>
   </section>

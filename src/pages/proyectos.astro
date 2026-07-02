@@ -11,7 +11,7 @@ import Card from '@/components/ui/Card.astro';
 <BaseLayout title={PAGE_META.projects.title} description={PAGE_META.projects.description} pathname={ROUTES.projects}>
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
     <SectionHeading eyebrow="Obra real" title="Proyectos" description="Galería de instalaciones pensada para demostrar resultado y calidad antes del contacto." />
-    <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start" data-motion-reveal>
       <Card class="p-6 md:p-8">
         <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Por que importa esta pagina</p>
         <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Ver el material instalado reduce mas riesgo que cualquier promesa comercial.</h2>
@@ -30,7 +30,7 @@ import Card from '@/components/ui/Card.astro';
         </div>
       </Card>
     </div>
-    <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-motion-reveal>
       {projects.map((project) => (
         <Card class="overflow-hidden">
           <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" />
