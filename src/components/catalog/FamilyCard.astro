@@ -4,6 +4,12 @@ import type { Family } from '@/data/types';
 
 const { family } = Astro.props as {
   family: Family;
+  materialCount?: number;
+};
+
+const { materialCount } = Astro.props as {
+  family: Family;
+  materialCount?: number;
 };
 ---
 
@@ -13,5 +19,9 @@ const { family } = Astro.props as {
     <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">{family.accent}</p>
     <h3 class="mt-2 font-[var(--font-display)] text-2xl">{family.name}</h3>
     <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{family.description}</p>
+    <div class="mt-4 flex items-center justify-between gap-4 text-sm">
+      <span class="text-[color:var(--color-stone)]">{materialCount ? `${materialCount} materiales` : 'Familia disponible'}</span>
+      <span class="font-semibold text-[color:var(--color-charcoal)]">Explorar</span>
+    </div>
   </div>
 </a>

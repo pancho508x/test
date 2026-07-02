@@ -4,15 +4,31 @@ const { specs } = Astro.props as {
 };
 
 const entries = Object.entries(specs ?? {}).filter(([, value]) => Boolean(value));
+
+const specLabels: Record<string, string> = {
+  finish: 'Acabado',
+  thickness: 'Grosor',
+  slabSize: 'Tamano de placa',
+  availableFormats: 'Formatos disponibles',
+  recommendedApplications: 'Aplicaciones recomendadas',
+  indoor: 'Interior',
+  outdoor: 'Exterior',
+  maintenance: 'Mantenimiento',
+  waterAbsorption: 'Absorcion de agua',
+  origin: 'Origen',
+};
 ---
 
 {entries.length > 0 ? (
   <details class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-6">
-    <summary class="cursor-pointer list-none font-semibold">Especificaciones</summary>
+    <summary class="cursor-pointer list-none font-semibold">
+      <span class="block text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Ficha tecnica</span>
+      <span class="mt-2 block text-lg text-[color:var(--color-charcoal)]">Especificaciones</span>
+    </summary>
     <dl class="mt-6 grid gap-4 md:grid-cols-2">
       {entries.map(([label, value]) => (
         <div>
-          <dt class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]">{label}</dt>
+          <dt class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]">{specLabels[label] ?? label}</dt>
           <dd class="mt-1 text-sm text-[color:var(--color-charcoal)]">{value}</dd>
         </div>
       ))}

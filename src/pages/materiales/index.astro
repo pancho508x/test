@@ -1,17 +1,45 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { business } from '@/data/business';
 import { families } from '@/data/families';
 import { PAGE_META } from '@/data/metadata';
 import { ROUTES } from '@/data/routes';
+import { materialsByFamily } from '@/data/materials';
+import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import Card from '@/components/ui/Card.astro';
 import FamilyCard from '@/components/catalog/FamilyCard.astro';
+import LinkButton from '@/components/ui/LinkButton.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+const whatsappHref = buildWhatsAppUrl(business.whatsappNumber, buildGeneralInquiryMessage());
 ---
 
 <BaseLayout title={PAGE_META.materials.title} description={PAGE_META.materials.description} pathname={ROUTES.materials}>
-  <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
+    <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div>
     <SectionHeading eyebrow="Catálogo" title="Materiales" description="Explora las familias principales y entra a la página indexable de cada una." />
+        <p class="mt-6 max-w-2xl text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          Este catálogo está pensado para ayudarte a encontrar una dirección material rápidamente. Si ya tienes una idea clara, entra a la familia correspondiente. Si todavía estás comparando, escribe por WhatsApp y te orientamos con contexto más preciso.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={whatsappHref} target="_blank" rel="noreferrer" variant="primary">Hablar por WhatsApp</LinkButton>
+          <LinkButton href={ROUTES.contact} variant="secondary">Ir a contacto</LinkButton>
+        </div>
+      </div>
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Cómo navegar</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Cada familia funciona como una entrada clara hacia el material correcto.</h2>
+        <ul class="mt-5 space-y-3 text-sm leading-6 text-[color:var(--color-stone)]">
+          <li>Blancos para proyectos luminosos y tranquilos.</li>
+          <li>Oscuros para contraste, profundidad y piezas más sobrias.</li>
+          <li>Madera para una lectura más cálida y arquitectónica.</li>
+          <li>Exóticos para focal points y mayor carácter visual.</li>
+        </ul>
+      </Card>
+    </div>
     <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-      {families.map((family) => <FamilyCard family={family} />)}
+      {families.map((family) => <FamilyCard family={family} materialCount={materialsByFamily[family.slug].length} />)}
     </div>
   </section>
 </BaseLayout>

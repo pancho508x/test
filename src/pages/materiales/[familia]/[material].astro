@@ -6,6 +6,8 @@ import { business } from '@/data/business';
 import { SITE_META } from '@/data/metadata';
 import { ROUTES } from '@/data/routes';
 import { buildMaterialInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import Card from '@/components/ui/Card.astro';
+import LinkButton from '@/components/ui/LinkButton.astro';
 import MaterialGallery from '@/components/catalog/MaterialGallery.astro';
 import MaterialSpecs from '@/components/catalog/MaterialSpecs.astro';
 import RelatedMaterials from '@/components/catalog/RelatedMaterials.astro';
@@ -35,23 +37,51 @@ const relatedMaterials = materials.filter((item) => item.family === currentMater
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
     <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
       <div>
-        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">{family.name}</p>
+        <a href={ROUTES.family(family.slug)} class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)] transition-colors hover:text-[color:var(--color-charcoal)]">{family.name}</a>
         <h1 class="mt-3 font-[var(--font-display)] text-5xl md:text-7xl">{currentMaterial.name}</h1>
         <p class="mt-5 max-w-xl text-base leading-8 text-[color:var(--color-stone)]">{currentMaterial.description}</p>
-        <a href={whatsappUrl} class="mt-6 inline-flex rounded-full bg-[color:var(--color-whatsapp)] px-5 py-3 text-sm font-semibold text-white">WhatsApp</a>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={whatsappUrl} target="_blank" rel="noreferrer" variant="primary">Preguntar por {currentMaterial.name}</LinkButton>
+          <LinkButton href={ROUTES.family(family.slug)} variant="secondary">Volver a {family.name}</LinkButton>
+        </div>
+        <p class="mt-4 max-w-lg text-sm leading-6 text-[color:var(--color-stone)]">El mensaje se abre con el nombre del material precargado para acelerar la atencion comercial.</p>
       </div>
       <img src={currentMaterial.heroImage} alt={currentMaterial.name} class="aspect-[4/5] w-full rounded-3xl object-cover" />
     </div>
 
+    <div class="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Lectura del material</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Una ficha pensada para decidir si vale la pena abrir la conversacion, no para abrumar con una hoja tecnica.</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          Revisa la galeria, valida aplicaciones y usa las especificaciones solo cuando ya necesites confirmar detalles tecnicos o compatibilidad con proyecto.
+        </p>
+      </Card>
+      <Card class="p-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Aplicaciones</p>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-[color:var(--color-charcoal)]">
+          {currentMaterial.applications.map((item) => <li>{item}</li>)}
+        </ul>
+      </Card>
+    </div>
+
     <div class="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-      <MaterialGallery images={currentMaterial.gallery} alt={currentMaterial.name} />
-      <div class="space-y-6">
-        <div class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-6">
-          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Aplicaciones</p>
-          <ul class="mt-4 space-y-2 text-sm leading-6">
-            {currentMaterial.applications.map((item) => <li>{item}</li>)}
-          </ul>
+      <div>
+        <div class="mb-6">
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Galeria</p>
+          <h2 class="mt-2 font-[var(--font-display)] text-3xl md:text-4xl">Como se comporta en superficie y en contexto.</h2>
         </div>
+        <MaterialGallery images={currentMaterial.gallery} alt={currentMaterial.name} />
+      </div>
+      <div class="space-y-6">
+        <Card class="p-6 md:p-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Siguiente paso</p>
+          <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Si este es el material correcto, el contacto debe ser inmediato.</h2>
+          <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">WhatsApp sigue siendo la salida principal porque permite continuar con disponibilidad, acabado, formatos y seguimiento comercial sin friccion extra.</p>
+          <div class="mt-6">
+            <LinkButton href={whatsappUrl} target="_blank" rel="noreferrer" variant="primary">Abrir WhatsApp con {currentMaterial.name}</LinkButton>
+          </div>
+        </Card>
         <MaterialSpecs specs={currentMaterial.specs} />
       </div>
     </div>

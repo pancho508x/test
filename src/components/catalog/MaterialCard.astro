@@ -13,5 +13,9 @@ const { material, familySlug } = Astro.props as {
   <div class="p-5">
     <h3 class="font-[var(--font-display)] text-xl">{material.name}</h3>
     <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{material.description}</p>
+    <div class="mt-4 flex items-center justify-between gap-4 text-sm">
+      <span class="text-[color:var(--color-stone)]">{material.applications.length} aplicaciones</span>
+      <span class="font-semibold text-[color:var(--color-charcoal)]">Ver material</span>
+    </div>
   </div>
 </a>
