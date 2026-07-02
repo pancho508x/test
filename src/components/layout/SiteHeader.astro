@@ -1,6 +1,7 @@
 ---
 import { primaryNav } from '@/data/navigation';
 import { ROUTES } from '@/data/routes';
+import MobileMenu from '@/components/islands/MobileMenu';
 
 const { pathname = ROUTES.home } = Astro.props as {
   pathname?: string;
@@ -21,5 +22,6 @@ const { pathname = ROUTES.home } = Astro.props as {
         </a>
       ))}
     </nav>
+    <MobileMenu client:load items={primaryNav} pathname={pathname} />
   </div>
 </header>
