@@ -1,21 +1,24 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PAGE_META } from '@/data/metadata';
+import { ROUTES } from '@/data/routes';
 import { projects } from '@/data/projects';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Card from '@/components/ui/Card.astro';
 ---
 
-<BaseLayout title="Proyectos | Natural Stone" description="Project gallery page." pathname="/proyectos">
+<BaseLayout title={PAGE_META.projects.title} description={PAGE_META.projects.description} pathname={ROUTES.projects}>
   <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
     <SectionHeading eyebrow="Obra real" title="Proyectos" description="Galería de instalaciones pensada para demostrar resultado y calidad antes del contacto." />
     <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {projects.map((project) => (
-        <article class="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)]">
+        <Card class="overflow-hidden">
           <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" />
           <div class="p-5">
             <h2 class="font-[var(--font-display)] text-2xl">{project.title}</h2>
             <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{project.description}</p>
           </div>
-        </article>
+        </Card>
       ))}
     </div>
   </section>

@@ -1,0 +1,28 @@
+---
+import { cn } from '@/lib/utils';
+
+const {
+  href,
+  label,
+  class: className,
+  target = '_blank',
+  rel = 'noreferrer',
+} = Astro.props as {
+  href: string;
+  label: string;
+  class?: string;
+  target?: string;
+  rel?: string;
+};
+---
+
+<a
+  href={href}
+  aria-label={label}
+  title={label}
+  target={target}
+  rel={rel}
+  class={cn('inline-flex items-center text-sm text-[color:var(--color-stone)] transition-colors hover:text-[color:var(--color-charcoal)]', className)}
+>
+  <slot />
+</a>

@@ -1,22 +1,43 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { business } from '@/data/business';
 import { families } from '@/data/families';
+import { PAGE_META } from '@/data/metadata';
+import { ROUTES } from '@/data/routes';
 import { projects } from '@/data/projects';
 import { images } from '@/lib/images';
+import { socialLinks } from '@/data/navigation';
+import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 import FamilyCard from '@/components/catalog/FamilyCard.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Card from '@/components/ui/Card.astro';
+import LinkButton from '@/components/ui/LinkButton.astro';
+import StatBlock from '@/components/ui/StatBlock.astro';
+
+const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGeneralInquiryMessage());
 ---
 
-<BaseLayout title="Natural Stone | Mármol al mayoreo" description="Luxury natural stone website focused on WhatsApp conversion." pathname="/">
-  <section class="mx-auto grid min-h-[80svh] max-w-7xl gap-10 px-5 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:px-8 lg:py-16">
-    <div class="space-y-6">
+<BaseLayout title={PAGE_META.home.title} description={PAGE_META.home.description} pathname={ROUTES.home} whatsappHref={homepageWhatsAppHref}>
+  <section class="mx-auto grid min-h-[80svh] max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:px-8 lg:py-16">
+    <div class="space-y-6 lg:pb-8">
       <p class="text-xs uppercase tracking-[0.22em] text-[color:var(--color-stone)]">Natural Stone</p>
-      <h1 class="max-w-2xl font-[var(--font-display)] text-5xl leading-tight md:text-7xl">Stone that feels architectural, calm, and certain.</h1>
+      <h1 class="max-w-2xl font-[var(--font-display)] text-5xl leading-tight md:text-7xl">Piedra natural para espacios que deben sentirse serenos, precisos y permanentes.</h1>
       <p class="max-w-xl text-base leading-8 text-[color:var(--color-stone)] md:text-lg">
-        Homepage foundation for the conversion-first catalog, built to route visitors into WhatsApp, materials, and trust content.
+        Materiales seleccionados para proyectos residenciales y comerciales donde la textura, la luz y la presencia importan tanto como la aplicación final.
       </p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <LinkButton href={homepageWhatsAppHref} target="_blank" rel="noreferrer" variant="primary">Hablar por WhatsApp</LinkButton>
+        <LinkButton href={ROUTES.materials} variant="secondary">Explorar materiales</LinkButton>
+      </div>
+      <p class="max-w-lg text-sm leading-6 text-[color:var(--color-stone)]">Si ya tienes un material en mente, entra al catálogo y escribe con el nombre exacto precargado en WhatsApp.</p>
     </div>
-    <img src={images.hero[0]} alt="Natural stone hero texture" class="h-full min-h-[28rem] w-full rounded-2xl object-cover" />
+    <div class="relative overflow-hidden rounded-3xl">
+      <img src={images.hero[0]} alt="Macro de piedra natural con veta visible y luz lateral" class="h-full min-h-[32rem] w-full object-cover" />
+      <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-[color:rgba(30,27,24,0.78)] via-[color:rgba(30,27,24,0.18)] to-transparent p-6 text-white md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-white/70">Selección curada</p>
+        <p class="mt-2 max-w-md font-[var(--font-display)] text-2xl leading-tight md:text-3xl">Cada familia funciona como una entrada clara hacia el material correcto y una conversación más rápida.</p>
+      </div>
+    </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
@@ -27,17 +48,80 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
   </section>
 
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
-    <SectionHeading eyebrow="Proyectos" title="La confianza se construye con obra real" description="Un preview de instalaciones reales para reforzar deseo y credibilidad antes del contacto." />
-    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <SectionHeading eyebrow="Confianza" title="La confianza se construye con material real, obra real y contacto directo." description="Una lectura rápida para quien llegó desde redes o recomendación y necesita validar criterio, escala y experiencia antes de escribir." />
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {business.stats.map((stat) => <StatBlock value={stat.value} label={stat.label} />)}
+    </div>
+    <div class="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Criterio comercial</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">No vendemos una foto bonita. Vendemos una decisión material con contexto suficiente para avanzar.</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          La meta del sitio es que puedas identificar una dirección estética, revisar aplicaciones reales y entrar a conversación sin perder tiempo explicando desde cero lo que buscas.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={ROUTES.about} variant="secondary">Conocer más</LinkButton>
+          <LinkButton href={ROUTES.projects} variant="secondary">Ver proyectos</LinkButton>
+        </div>
+      </Card>
+      <div>
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Proyectos</p>
+            <h2 class="mt-2 font-[var(--font-display)] text-3xl md:text-4xl">Obra terminada para reducir riesgo.</h2>
+          </div>
+          <LinkButton href={ROUTES.projects} size="sm" variant="secondary">Ir a proyectos</LinkButton>
+        </div>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {projects.slice(0, 3).map((project) => (
-        <article class="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)]">
+        <Card class="overflow-hidden">
           <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" />
           <div class="p-5">
             <h3 class="font-[var(--font-display)] text-2xl">{project.title}</h3>
             <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{project.description}</p>
           </div>
-        </article>
+        </Card>
       ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:pb-20">
+    <div class="grid gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+      <Card class="p-6 md:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Contacto directo</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-5xl">Cuando ya viste suficiente, el siguiente paso debe ser inmediato.</h2>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          WhatsApp sigue siendo la vía principal. También puedes usar teléfono o ir a la página de contacto si prefieres llegar con más contexto o dejar un mensaje más estructurado.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={homepageWhatsAppHref} target="_blank" rel="noreferrer" variant="primary">Abrir WhatsApp</LinkButton>
+          <LinkButton href={ROUTES.contact} variant="secondary">Ir a contacto</LinkButton>
+        </div>
+      </Card>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <Card class="p-6">
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">WhatsApp</p>
+          <p class="mt-3 font-[var(--font-display)] text-2xl">{business.whatsappNumber}</p>
+          <p class="mt-2 text-sm text-[color:var(--color-stone)]">Canal principal para materiales, disponibilidad y seguimiento.</p>
+        </Card>
+        <Card class="p-6">
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Teléfono</p>
+          <p class="mt-3 font-[var(--font-display)] text-2xl">{business.phone}</p>
+          <p class="mt-2 text-sm text-[color:var(--color-stone)]">Útil para coordinación rápida y atención comercial directa.</p>
+        </Card>
+        <Card class="p-6 sm:col-span-2">
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Horario y presencia</p>
+          <p class="mt-3 font-[var(--font-display)] text-2xl">{business.hours}</p>
+          <p class="mt-2 text-sm text-[color:var(--color-stone)]">{business.address}</p>
+          <div class="mt-4 flex flex-wrap gap-4 text-sm text-[color:var(--color-stone)]">
+            {socialLinks.map((item) => (
+              <a class="transition-colors hover:text-[color:var(--color-charcoal)]" href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+            ))}
+          </div>
+        </Card>
+      </div>
     </div>
   </section>
 </BaseLayout>

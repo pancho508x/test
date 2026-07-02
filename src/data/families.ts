@@ -1,14 +1,7 @@
 import { images } from '@/lib/images';
+import type { Family, FamilySlug } from '@/data/types';
 
-export type FamilySlug = 'whites' | 'darks' | 'wood' | 'exotic';
-
-export type Family = {
-  slug: FamilySlug;
-  name: string;
-  description: string;
-  image: string;
-  accent: string;
-};
+export type { Family, FamilySlug };
 
 export const families: Family[] = [
   {

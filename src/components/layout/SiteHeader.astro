@@ -1,13 +1,22 @@
 ---
 import { primaryNav } from '@/data/navigation';
+import { ROUTES } from '@/data/routes';
+
+const { pathname = ROUTES.home } = Astro.props as {
+  pathname?: string;
+};
 ---
 
 <header class="border-b border-[var(--color-line)] bg-[color:var(--color-bone)]/90 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-    <a href="/" class="font-[var(--font-display)] text-lg tracking-wide">Natural Stone</a>
+    <a href={ROUTES.home} class="font-[var(--font-display)] text-lg tracking-wide">Natural Stone</a>
     <nav aria-label="Primary" class="hidden gap-6 md:flex">
       {primaryNav.map((item) => (
-        <a href={item.href} class="text-sm uppercase tracking-[0.16em] text-[color:var(--color-stone)] transition-colors hover:text-[color:var(--color-charcoal)]">
+        <a
+          href={item.href}
+          aria-current={pathname === item.href ? 'page' : undefined}
+          class={`text-sm uppercase tracking-[0.16em] transition-colors hover:text-[color:var(--color-charcoal)] ${pathname === item.href ? 'text-[color:var(--color-charcoal)]' : 'text-[color:var(--color-stone)]'}`}
+        >
           {item.label}
         </a>
       ))}

@@ -1,3 +1,5 @@
+import type { Business } from '@/data/types';
+
 export const business = {
   name: 'Natural Stone',
   whatsappNumber: '5210000000000',
@@ -9,4 +11,4 @@ export const business = {
     { value: '1,200+', label: 'Proyectos' },
     { value: '180k+', label: 'm² entregados' },
   ],
-} as const;
+} satisfies Business;

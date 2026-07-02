@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { familyBySlug, families, type FamilySlug } from '@/data/families';
+import { familyBySlug, type FamilySlug } from '@/data/families';
 import { materialBySlug, materials, type Material } from '@/data/materials';
+import { business } from '@/data/business';
+import { SITE_META } from '@/data/metadata';
+import { ROUTES } from '@/data/routes';
 import { buildMaterialInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 import MaterialGallery from '@/components/catalog/MaterialGallery.astro';
 import MaterialSpecs from '@/components/catalog/MaterialSpecs.astro';
@@ -19,14 +22,14 @@ if (!currentMaterial) {
   throw new Error(`Missing material data for ${material}`);
 }
 
-const whatsappUrl = buildWhatsAppUrl('5210000000000', buildMaterialInquiryMessage(currentMaterial.name));
+const whatsappUrl = buildWhatsAppUrl(business.whatsappNumber, buildMaterialInquiryMessage(currentMaterial.name));
 const relatedMaterials = materials.filter((item) => item.family === currentMaterial.family && item.slug !== currentMaterial.slug).slice(0, 3);
 ---
 
 <BaseLayout
-  title={`${currentMaterial.name} | Natural Stone`}
+  title={`${currentMaterial.name} | ${SITE_META.brandName}`}
   description={currentMaterial.description}
-  pathname={`/materiales/${family.slug}/${currentMaterial.slug}`}
+  pathname={ROUTES.material(family.slug, currentMaterial.slug)}
   whatsappHref={whatsappUrl}
 >
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">

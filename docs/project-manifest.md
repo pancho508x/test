@@ -14,6 +14,11 @@ Single-page operational snapshot of current project state for any incoming AI or
 - Initial data modules exist.
 - Documentation system is now the operating source of truth.
 
+## Current Build Focus
+- Phase 1 foundation hardening is in progress.
+- Global styles have been split into token, animation, and utility layers.
+- Shared domain data types have been centralized for safer refactors.
+
 ## Required Experience Pillars
 1. Trust: show quality, legitimacy, and real-world project proof.
 2. Desire: present tactile stone imagery and material story.

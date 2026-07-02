@@ -1,25 +1,6 @@
-import type { FamilySlug } from '@/data/families';
+import type { FamilySlug, Material, MaterialSpec } from '@/data/types';
 
-export type MaterialSpec = {
-  finish?: string;
-  thickness?: string;
-  origin?: string;
-  slabSize?: string;
-  indoor?: string;
-  outdoor?: string;
-};
-
-export type Material = {
-  slug: string;
-  name: string;
-  family: FamilySlug;
-  heroImage: string;
-  edgeImage: string;
-  description: string;
-  applications: string[];
-  gallery: string[];
-  specs?: MaterialSpec;
-};
+export type { Material, MaterialSpec };
 
 export const materials: Material[] = [
   {

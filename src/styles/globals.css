@@ -1,14 +1,12 @@
 @import 'tailwindcss';
+@import './tokens.css';
+@import './animations.css';
+@import './utilities.css';
 
-:root {
-  --color-bone: #f5efe6;
-  --color-charcoal: #1e1b18;
-  --color-stone: #8f8578;
-  --color-surface: #fbf7f1;
-  --color-line: rgba(30, 27, 24, 0.12);
-  --color-whatsapp: #25d366;
-  --font-display: 'Georgia', 'Times New Roman', serif;
-  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
@@ -21,6 +19,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
   background:
     radial-gradient(circle at top, rgba(245, 239, 230, 0.94), rgba(245, 239, 230, 0.98)),
     var(--color-bone);
@@ -40,4 +40,18 @@ a {
 :focus-visible {
   outline: 2px solid var(--color-charcoal);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

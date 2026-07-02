@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { families } from '@/data/families';
+import { PAGE_META } from '@/data/metadata';
+import { ROUTES } from '@/data/routes';
 import FamilyCard from '@/components/catalog/FamilyCard.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 ---
 
-<BaseLayout title="Materiales | Natural Stone" description="Catalog index for stone families." pathname="/materiales">
+<BaseLayout title={PAGE_META.materials.title} description={PAGE_META.materials.description} pathname={ROUTES.materials}>
   <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
     <SectionHeading eyebrow="Catálogo" title="Materiales" description="Explora las familias principales y entra a la página indexable de cada una." />
     <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">

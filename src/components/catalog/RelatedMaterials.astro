@@ -1,13 +1,16 @@
 ---
+import { ROUTES } from '@/data/routes';
+import type { FamilySlug } from '@/data/types';
+
 const { items, familySlug } = Astro.props as {
   items: Array<{ slug: string; name: string }>;
-  familySlug: string;
+  familySlug: FamilySlug;
 };
 ---
 
 <div class="grid gap-4 md:grid-cols-3">
   {items.map((item) => (
-    <a href={`/materiales/${familySlug}/${item.slug}`} class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-5">
+    <a href={ROUTES.material(familySlug, item.slug)} class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-5">
       <p class="font-[var(--font-display)] text-xl">{item.name}</p>
     </a>
   ))}

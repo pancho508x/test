@@ -1,0 +1,11 @@
+---
+const { value, label } = Astro.props as {
+  value: string;
+  label: string;
+};
+---
+
+<div class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-6">
+  <p class="font-[var(--font-display)] text-4xl">{value}</p>
+  <p class="mt-2 text-sm text-[color:var(--color-stone)]">{label}</p>
+</div>

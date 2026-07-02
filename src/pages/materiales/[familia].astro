@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { familyBySlug, families, type FamilySlug } from '@/data/families';
 import { materialsByFamily } from '@/data/materials';
+import { SITE_META } from '@/data/metadata';
+import { ROUTES } from '@/data/routes';
 import MaterialCard from '@/components/catalog/MaterialCard.astro';
 
 export function getStaticPaths() {
@@ -13,7 +15,7 @@ const family = familyBySlug[familia];
 const familyMaterials = materialsByFamily[familia] ?? [];
 ---
 
-<BaseLayout title={`${family.name} | Natural Stone`} description={family.description} pathname={`/materiales/${family.slug}`}>
+<BaseLayout title={`${family.name} | ${SITE_META.brandName}`} description={family.description} pathname={ROUTES.family(family.slug)}>
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
     <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
       <div>

@@ -1,0 +1,13 @@
+:root {
+  --color-bone: #f5efe6;
+  --color-charcoal: #1e1b18;
+  --color-stone: #8f8578;
+  --color-surface: #fbf7f1;
+  --color-line: rgba(30, 27, 24, 0.12);
+  --color-whatsapp: #25d366;
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --space-section-sm: 3rem;
+  --space-section-md: 4rem;
+  --space-section-lg: 5rem;
+}

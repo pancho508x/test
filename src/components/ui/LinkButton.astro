@@ -1,0 +1,33 @@
+---
+import { cn } from '@/lib/utils';
+
+type Variant = 'primary' | 'secondary';
+type Size = 'sm' | 'md';
+
+const {
+  href,
+  variant = 'secondary',
+  size = 'md',
+  class: className,
+  target,
+  rel,
+} = Astro.props as {
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  class?: string;
+  target?: string;
+  rel?: string;
+};
+
+const baseClass = 'inline-flex items-center justify-center font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--color-charcoal)]';
+const variantClass =
+  variant === 'primary'
+    ? 'bg-[color:var(--color-whatsapp)] text-white'
+    : 'border border-[var(--color-line)] bg-[color:var(--color-surface)] text-[color:var(--color-charcoal)]';
+const sizeClass = size === 'sm' ? 'rounded-xl px-4 py-2 text-sm' : 'rounded-full px-5 py-3 text-sm';
+---
+
+<a href={href} class={cn(baseClass, variantClass, sizeClass, className)} target={target} rel={rel}>
+  <slot />
+</a>

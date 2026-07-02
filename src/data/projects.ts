@@ -1,11 +1,7 @@
 import { images } from '@/lib/images';
+import type { Project } from '@/data/types';
 
-export type Project = {
-  slug: string;
-  title: string;
-  image: string;
-  description: string;
-};
+export type { Project };
 
 export const projects: Project[] = [
   { slug: 'kitchen-island', title: 'Kitchen Island', image: images.projects[0], description: 'High-contrast centerpiece installation.' },
