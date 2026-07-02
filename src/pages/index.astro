@@ -5,9 +5,10 @@ import { families } from '@/data/families';
 import { PAGE_META } from '@/data/metadata';
 import { ROUTES } from '@/data/routes';
 import { projects } from '@/data/projects';
-import { images } from '@/lib/images';
+import { images, videos } from '@/lib/images';
 import { socialLinks } from '@/data/navigation';
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import VideoPlayer from '@/components/islands/VideoPlayer';
 import FamilyCard from '@/components/catalog/FamilyCard.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Card from '@/components/ui/Card.astro';
@@ -51,6 +52,22 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
     <SectionHeading eyebrow="Confianza" title="La confianza se construye con material real, obra real y contacto directo." description="Una lectura rápida para quien llegó desde redes o recomendación y necesita validar criterio, escala y experiencia antes de escribir." />
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {business.stats.map((stat) => <StatBlock value={stat.value} label={stat.label} />)}
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:items-start">
+      <div data-motion-reveal>
+        <VideoPlayer client:load src={videos.behind_the_scenes} alt="Detrás de cámaras: selección, inspección y acabado de piedra natural" />
+      </div>
+      <Card class="p-6 md:p-8" data-motion-reveal>
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Proceso visible</p>
+        <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">Detrás de cada piedra hay inspección y criterio.</h2>
+        <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
+          Este video muestra cómo trabajamos: selección de material, inspección de vetas, acabado final. No es marketing. Es la realidad de cómo llega cada piedra a proyectos.
+        </p>
+        <div class="mt-6 flex flex-col gap-3">
+          <LinkButton href={ROUTES.about} variant="secondary">Conocer más del proceso</LinkButton>
+          <LinkButton href={homepageWhatsAppHref} target="_blank" rel="noreferrer" variant="primary">Hablar con el equipo</LinkButton>
+        </div>
+      </Card>
     </div>
     <div class="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
       <Card class="p-6 md:p-8" data-motion-reveal>

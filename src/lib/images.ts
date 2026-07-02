@@ -1,3 +1,7 @@
+export const videos = {
+  behind_the_scenes: '/videos/A_premium_behind_the_scenes_vi.mp4',
+} as const;
+
 export const images = {
   hero: ['/images/hero1.png', '/images/hero2.png', '/images/hero3.png', '/images/hero4.png'],
   families: {
