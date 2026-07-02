@@ -1,0 +1,22 @@
+---
+import { business } from '@/data/business';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+const { href } = Astro.props as { href?: string };
+
+const fallbackHref = buildWhatsAppUrl(
+  business.whatsappNumber,
+  'Hola, me interesa recibir información por WhatsApp.',
+);
+---
+
+<div class="sticky bottom-0 z-40 border-t border-[var(--color-line)] bg-[color:var(--color-bone)]/96 px-4 py-3 backdrop-blur">
+  <a
+    class="mx-auto flex max-w-3xl items-center justify-center rounded-full bg-[color:var(--color-whatsapp)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+    href={href ?? fallbackHref}
+    target="_blank"
+    rel="noreferrer"
+  >
+    WhatsApp
+  </a>
+</div>

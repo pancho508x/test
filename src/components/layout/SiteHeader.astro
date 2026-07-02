@@ -1,0 +1,16 @@
+---
+import { primaryNav } from '@/data/navigation';
+---
+
+<header class="border-b border-[var(--color-line)] bg-[color:var(--color-bone)]/90 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="/" class="font-[var(--font-display)] text-lg tracking-wide">Natural Stone</a>
+    <nav aria-label="Primary" class="hidden gap-6 md:flex">
+      {primaryNav.map((item) => (
+        <a href={item.href} class="text-sm uppercase tracking-[0.16em] text-[color:var(--color-stone)] transition-colors hover:text-[color:var(--color-charcoal)]">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

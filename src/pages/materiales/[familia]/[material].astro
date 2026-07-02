@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { familyBySlug, families, type FamilySlug } from '@/data/families';
+import { materialBySlug, materials, type Material } from '@/data/materials';
+import { buildMaterialInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import MaterialGallery from '@/components/catalog/MaterialGallery.astro';
+import MaterialSpecs from '@/components/catalog/MaterialSpecs.astro';
+import RelatedMaterials from '@/components/catalog/RelatedMaterials.astro';
+
+export function getStaticPaths() {
+  return materials.map((material) => ({ params: { familia: material.family, material: material.slug } }));
+}
+
+const { familia, material } = Astro.params as { familia: FamilySlug; material: string };
+const family = familyBySlug[familia];
+const currentMaterial = materialBySlug[material] as Material | undefined;
+
+if (!currentMaterial) {
+  throw new Error(`Missing material data for ${material}`);
+}
+
+const whatsappUrl = buildWhatsAppUrl('5210000000000', buildMaterialInquiryMessage(currentMaterial.name));
+const relatedMaterials = materials.filter((item) => item.family === currentMaterial.family && item.slug !== currentMaterial.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${currentMaterial.name} | Natural Stone`}
+  description={currentMaterial.description}
+  pathname={`/materiales/${family.slug}/${currentMaterial.slug}`}
+  whatsappHref={whatsappUrl}
+>
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
+    <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">{family.name}</p>
+        <h1 class="mt-3 font-[var(--font-display)] text-5xl md:text-7xl">{currentMaterial.name}</h1>
+        <p class="mt-5 max-w-xl text-base leading-8 text-[color:var(--color-stone)]">{currentMaterial.description}</p>
+        <a href={whatsappUrl} class="mt-6 inline-flex rounded-full bg-[color:var(--color-whatsapp)] px-5 py-3 text-sm font-semibold text-white">WhatsApp</a>
+      </div>
+      <img src={currentMaterial.heroImage} alt={currentMaterial.name} class="aspect-[4/5] w-full rounded-3xl object-cover" />
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <MaterialGallery images={currentMaterial.gallery} alt={currentMaterial.name} />
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-6">
+          <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Aplicaciones</p>
+          <ul class="mt-4 space-y-2 text-sm leading-6">
+            {currentMaterial.applications.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <MaterialSpecs specs={currentMaterial.specs} />
+      </div>
+    </div>
+
+    <section class="mt-16 space-y-6">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">También te puede interesar</p>
+        <h2 class="mt-2 font-[var(--font-display)] text-3xl md:text-5xl">Materiales relacionados</h2>
+      </div>
+      <RelatedMaterials items={relatedMaterials} familySlug={family.slug} />
+    </section>
+  </section>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { familyBySlug, families, type FamilySlug } from '@/data/families';
+import { materialsByFamily } from '@/data/materials';
+import MaterialCard from '@/components/catalog/MaterialCard.astro';
+
+export function getStaticPaths() {
+  return families.map((family) => ({ params: { familia: family.slug } }));
+}
+
+const { familia } = Astro.params as { familia: FamilySlug };
+const family = familyBySlug[familia];
+const familyMaterials = materialsByFamily[familia] ?? [];
+---
+
+<BaseLayout title={`${family.name} | Natural Stone`} description={family.description} pathname={`/materiales/${family.slug}`}>
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
+    <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Familia</p>
+        <h1 class="mt-3 font-[var(--font-display)] text-5xl md:text-7xl">{family.name}</h1>
+        <p class="mt-5 max-w-xl text-base leading-8 text-[color:var(--color-stone)]">{family.description}</p>
+      </div>
+      <img src={family.image} alt={family.name} class="aspect-[4/5] w-full rounded-3xl object-cover" />
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {familyMaterials.map((material) => (
+        <MaterialCard material={material} familySlug={family.slug} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

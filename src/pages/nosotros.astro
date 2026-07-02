@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { business } from '@/data/business';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<BaseLayout title="Nosotros | Natural Stone" description="Trust and origin page." pathname="/nosotros">
+  <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+    <SectionHeading eyebrow="Confianza" title="Nosotros" description="Una base para contar origen, escala y criterio comercial sin perder claridad." />
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {business.stats.map((stat) => (
+        <article class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-6">
+          <p class="font-[var(--font-display)] text-4xl">{stat.value}</p>
+          <p class="mt-2 text-sm text-[color:var(--color-stone)]">{stat.label}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

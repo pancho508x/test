@@ -1,0 +1,21 @@
+---
+const { specs } = Astro.props as {
+  specs?: Record<string, string | undefined>;
+};
+
+const entries = Object.entries(specs ?? {}).filter(([, value]) => Boolean(value));
+---
+
+{entries.length > 0 ? (
+  <details class="rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)] p-6">
+    <summary class="cursor-pointer list-none font-semibold">Especificaciones</summary>
+    <dl class="mt-6 grid gap-4 md:grid-cols-2">
+      {entries.map(([label, value]) => (
+        <div>
+          <dt class="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]">{label}</dt>
+          <dd class="mt-1 text-sm text-[color:var(--color-charcoal)]">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+) : null}

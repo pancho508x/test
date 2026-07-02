@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { families } from '@/data/families';
+import { projects } from '@/data/projects';
+import { images } from '@/lib/images';
+import FamilyCard from '@/components/catalog/FamilyCard.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<BaseLayout title="Natural Stone | Mármol al mayoreo" description="Luxury natural stone website focused on WhatsApp conversion." pathname="/">
+  <section class="mx-auto grid min-h-[80svh] max-w-7xl gap-10 px-5 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:px-8 lg:py-16">
+    <div class="space-y-6">
+      <p class="text-xs uppercase tracking-[0.22em] text-[color:var(--color-stone)]">Natural Stone</p>
+      <h1 class="max-w-2xl font-[var(--font-display)] text-5xl leading-tight md:text-7xl">Stone that feels architectural, calm, and certain.</h1>
+      <p class="max-w-xl text-base leading-8 text-[color:var(--color-stone)] md:text-lg">
+        Homepage foundation for the conversion-first catalog, built to route visitors into WhatsApp, materials, and trust content.
+      </p>
+    </div>
+    <img src={images.hero[0]} alt="Natural stone hero texture" class="h-full min-h-[28rem] w-full rounded-2xl object-cover" />
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+    <SectionHeading eyebrow="Familias" title="Encuentra la dirección del material" description="Entrada rápida hacia las cuatro familias principales, cada una con su propia página indexable." />
+    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {families.map((family) => <FamilyCard family={family} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+    <SectionHeading eyebrow="Proyectos" title="La confianza se construye con obra real" description="Un preview de instalaciones reales para reforzar deseo y credibilidad antes del contacto." />
+    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {projects.slice(0, 3).map((project) => (
+        <article class="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)]">
+          <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" />
+          <div class="p-5">
+            <h3 class="font-[var(--font-display)] text-2xl">{project.title}</h3>
+            <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{project.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
