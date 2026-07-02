@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 import type { NavigationLink } from '@/data/types';
+import { trackEvent } from '@/lib/analytics';
 
 type MobileMenuProps = {
   items: readonly NavigationLink[];
@@ -49,7 +50,13 @@ export default function MobileMenu({ items, pathname = '/' }: MobileMenuProps) {
         aria-controls="mobile-menu-panel"
         aria-label={isOpen ? 'Cerrar menu' : 'Abrir menu'}
         className="inline-flex items-center justify-center rounded-full border border-[var(--color-line)] bg-[color:var(--color-surface)] p-3 text-[color:var(--color-charcoal)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--color-charcoal)]"
-        onClick={() => setIsOpen((currentValue) => !currentValue)}
+        onClick={() => {
+          setIsOpen((currentValue) => {
+            const nextValue = !currentValue;
+            trackEvent('menu_toggle', { state: nextValue ? 'open' : 'close' });
+            return nextValue;
+          });
+        }}
       >
         {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
       </button>
@@ -76,7 +83,10 @@ export default function MobileMenu({ items, pathname = '/' }: MobileMenuProps) {
                 type="button"
                 aria-label="Cerrar menu"
                 className="inline-flex items-center justify-center rounded-full border border-[var(--color-line)] bg-[color:var(--color-surface)] p-3 text-[color:var(--color-charcoal)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--color-charcoal)]"
-                onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    setIsOpen(false);
+                    trackEvent('menu_toggle', { state: 'close' });
+                  }}
               >
                 <X size={18} aria-hidden="true" />
               </button>

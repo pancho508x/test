@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { trackEvent } from '@/lib/analytics';
+
 const contactSchema = z.object({
   name: z.string().min(2, 'Ingresa tu nombre.'),
   email: z.string().email('Ingresa un correo valido.'),
@@ -47,6 +49,7 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
     if (!accessKey) {
       setSubmitState('error');
       setSubmitMessage('El formulario aun no esta configurado. Usa WhatsApp mientras terminamos esta conexion.');
+      trackEvent('form_submit', { form: 'contact', status: 'missing_config' });
       return;
     }
 
@@ -77,12 +80,14 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
     if (!response.ok || !payload.success) {
       setSubmitState('error');
       setSubmitMessage(payload.message ?? 'No fue posible enviar la solicitud. Intenta de nuevo o usa WhatsApp.');
+      trackEvent('form_submit', { form: 'contact', status: 'error' });
       return;
     }
 
     setSubmitState('success');
     setSubmitMessage('Solicitud enviada. El equipo te respondera por el canal indicado.');
     reset();
+    trackEvent('form_submit', { form: 'contact', status: 'success' });
   }
 
   function fieldClass(hasError: boolean) {
@@ -104,7 +109,8 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
           <label className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" htmlFor="contact-name">
             Nombre
           </label>
-          <input id="contact-name" type="text" className={fieldClass(Boolean(errors.name))} {...register('name')} />
+          <p id="contact-name-hint" className="sr-only">Ingresa tu nombre completo.</p>
+          <input id="contact-name" type="text" aria-describedby="contact-name-hint" className={fieldClass(Boolean(errors.name))} {...register('name')} />
           {errors.name ? <p className="mt-2 text-sm text-red-600">{errors.name.message}</p> : null}
         </div>
 
@@ -112,7 +118,8 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
           <label className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" htmlFor="contact-email">
             Correo
           </label>
-          <input id="contact-email" type="email" className={fieldClass(Boolean(errors.email))} {...register('email')} />
+          <p id="contact-email-hint" className="sr-only">Usaremos este correo para responderte.</p>
+          <input id="contact-email" type="email" aria-describedby="contact-email-hint" className={fieldClass(Boolean(errors.email))} {...register('email')} />
           {errors.email ? <p className="mt-2 text-sm text-red-600">{errors.email.message}</p> : null}
         </div>
 
@@ -120,7 +127,8 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
           <label className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" htmlFor="contact-company">
             Empresa o despacho
           </label>
-          <input id="contact-company" type="text" className={fieldClass(Boolean(errors.company))} {...register('company')} />
+          <p id="contact-company-hint" className="sr-only">Opcional. Útil si representas una empresa o despacho.</p>
+          <input id="contact-company" type="text" aria-describedby="contact-company-hint" className={fieldClass(Boolean(errors.company))} {...register('company')} />
           {errors.company ? <p className="mt-2 text-sm text-red-600">{errors.company.message}</p> : null}
         </div>
 
@@ -128,7 +136,8 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
           <label className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" htmlFor="contact-material">
             Material o familia
           </label>
-          <input id="contact-material" type="text" className={fieldClass(Boolean(errors.material))} {...register('material')} />
+          <p id="contact-material-hint" className="sr-only">Puedes escribir una familia general o el nombre exacto del material.</p>
+          <input id="contact-material" type="text" aria-describedby="contact-material-hint" className={fieldClass(Boolean(errors.material))} {...register('material')} />
           {errors.material ? <p className="mt-2 text-sm text-red-600">{errors.material.message}</p> : null}
         </div>
       </div>
@@ -137,7 +146,8 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
         <label className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" htmlFor="contact-project">
           Ciudad o proyecto
         </label>
-        <input id="contact-project" type="text" className={fieldClass(Boolean(errors.project))} {...register('project')} />
+        <p id="contact-project-hint" className="sr-only">Danos contexto sobre ciudad, tipo de obra o etapa del proyecto.</p>
+        <input id="contact-project" type="text" aria-describedby="contact-project-hint" className={fieldClass(Boolean(errors.project))} {...register('project')} />
         {errors.project ? <p className="mt-2 text-sm text-red-600">{errors.project.message}</p> : null}
       </div>
 
@@ -145,7 +155,8 @@ export default function ContactForm({ accessKey }: ContactFormProps) {
         <label className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-stone)]" htmlFor="contact-message">
           Contexto
         </label>
-        <textarea id="contact-message" rows={5} className={fieldClass(Boolean(errors.message))} {...register('message')} />
+        <p id="contact-message-hint" className="sr-only">Cuéntanos medidas, acabados o cualquier detalle que ayude a orientar la respuesta.</p>
+        <textarea id="contact-message" rows={5} aria-describedby="contact-message-hint" className={fieldClass(Boolean(errors.message))} {...register('message')} />
         {errors.message ? <p className="mt-2 text-sm text-red-600">{errors.message.message}</p> : null}
       </div>
 

@@ -9,7 +9,7 @@ const { material, familySlug } = Astro.props as {
 ---
 
 <a href={ROUTES.material(familySlug, material.slug)} class="group overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)]">
-  <img src={material.heroImage} alt={material.name} class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+  <img src={material.heroImage} alt={material.name} class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" />
   <div class="p-5">
     <h3 class="font-[var(--font-display)] text-xl">{material.name}</h3>
     <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{material.description}</p>

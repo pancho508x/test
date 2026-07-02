@@ -6,6 +6,7 @@ import { business } from '@/data/business';
 import { SITE_META } from '@/data/metadata';
 import { ROUTES } from '@/data/routes';
 import { buildMaterialInquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildProductSchema, buildBreadcrumbSchema } from '@/lib/schema';
 import Card from '@/components/ui/Card.astro';
 import LinkButton from '@/components/ui/LinkButton.astro';
 import MaterialGallery from '@/components/catalog/MaterialGallery.astro';
@@ -26,6 +27,9 @@ if (!currentMaterial) {
 
 const whatsappUrl = buildWhatsAppUrl(business.whatsappNumber, buildMaterialInquiryMessage(currentMaterial.name));
 const relatedMaterials = materials.filter((item) => item.family === currentMaterial.family && item.slug !== currentMaterial.slug).slice(0, 3);
+
+const productSchema = buildProductSchema(currentMaterial, family.name);
+const breadcrumbSchema = buildBreadcrumbSchema(family.name, currentMaterial.name, family.slug, currentMaterial.slug);
 ---
 
 <BaseLayout
@@ -34,6 +38,10 @@ const relatedMaterials = materials.filter((item) => item.family === currentMater
   pathname={ROUTES.material(family.slug, currentMaterial.slug)}
   whatsappHref={whatsappUrl}
 >
+  <!-- Product and Breadcrumb schemas -->
+  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} is:inline />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} is:inline />
+  
   <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
     <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center" data-motion-reveal>
       <div>
@@ -46,7 +54,7 @@ const relatedMaterials = materials.filter((item) => item.family === currentMater
         </div>
         <p class="mt-4 max-w-lg text-sm leading-6 text-[color:var(--color-stone)]">El mensaje se abre con el nombre del material precargado para acelerar la atencion comercial.</p>
       </div>
-      <img src={currentMaterial.heroImage} alt={currentMaterial.name} class="aspect-[4/5] w-full rounded-3xl object-cover" data-motion-reveal />
+      <img src={currentMaterial.heroImage} alt={currentMaterial.name} class="aspect-[4/5] w-full rounded-3xl object-cover" data-motion-reveal loading="eager" fetchpriority="high" />
     </div>
 
     <div class="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start" data-motion-reveal>

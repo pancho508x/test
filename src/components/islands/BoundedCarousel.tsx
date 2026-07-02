@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+import { trackEvent } from '@/lib/analytics';
+
 type BoundedCarouselProps = {
   images: string[];
   alt: string;
@@ -53,6 +55,7 @@ export default function BoundedCarousel({ images, alt }: BoundedCarouselProps) {
     const delta = direction === 'previous' ? -distance : distance;
 
     track.scrollBy({ left: delta, behavior: 'smooth' });
+    trackEvent('carousel_interact', { direction });
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {

@@ -33,7 +33,7 @@ const whatsappHref = buildWhatsAppUrl(business.whatsappNumber, buildGeneralInqui
           <LinkButton href={whatsappHref} target="_blank" rel="noreferrer" variant="primary">Hablar por WhatsApp</LinkButton>
         </div>
       </div>
-      <img src={family.image} alt={family.name} class="aspect-[4/5] w-full rounded-3xl object-cover" data-motion-reveal />
+      <img src={family.image} alt={family.name} class="aspect-[4/5] w-full rounded-3xl object-cover" data-motion-reveal loading="eager" fetchpriority="high" />
     </div>
 
     <div class="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start" data-motion-reveal>

@@ -3,6 +3,7 @@ import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import StickyWhatsAppBar from '@/components/global/StickyWhatsAppBar.astro';
 import { buildSeo } from '@/lib/seo';
+import { buildLocalBusinessSchema } from '@/lib/schema';
 import '@/styles/globals.css';
 
 const { title = 'Natural Stone', description = 'Luxury natural stone marketing site', pathname = '/', whatsappHref } = Astro.props as {
@@ -16,8 +17,11 @@ const seo = buildSeo({
   title,
   description,
   pathname,
-  siteUrl: Astro.site?.toString() ?? 'https://example.com',
+  siteUrl: Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? 'https://ejmploTest508.com',
 });
+
+const localBusinessSchema = buildLocalBusinessSchema();
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 ---
 
 <!doctype html>
@@ -28,8 +32,24 @@ const seo = buildSeo({
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={seo.canonical} />
+    
+    <!-- OpenGraph Tags -->
+    <meta property="og:title" content={seo.ogTitle} />
+    <meta property="og:description" content={seo.ogDescription} />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta property="og:type" content={seo.ogType} />
+    <meta property="og:url" content={seo.canonical} />
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content={seo.twitterCard} />
+    <meta name="twitter:title" content={seo.ogTitle} />
+    <meta name="twitter:description" content={seo.ogDescription} />
+    <meta name="twitter:image" content={seo.ogImage} />
+    
+    <!-- LocalBusiness Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} is:inline />
   </head>
-  <body>
+  <body data-ga-measurement-id={gaMeasurementId ?? ''}>
     <SiteHeader pathname={pathname} />
     <main>
       <slot />
@@ -40,6 +60,44 @@ const seo = buildSeo({
       import { initializeMotionLifecycle } from '@/lib/gsap-lifecycle';
 
       initializeMotionLifecycle();
+    </script>
+    <script>
+      import { initializeAnalytics, isAnalyticsEnabled, trackEvent } from '@/lib/analytics';
+
+      const measurementId = document.body.dataset.gaMeasurementId;
+
+      if (isAnalyticsEnabled(measurementId)) {
+        initializeAnalytics(measurementId);
+
+        const pageView = () => {
+          trackEvent('page_view', {
+            page_path: window.location.pathname,
+            page_location: window.location.href,
+            page_title: document.title,
+          });
+        };
+
+        const trackLinkedAction = (event: MouseEvent) => {
+          const target = event.target as HTMLElement | null;
+          const link = target?.closest('a[href]') as HTMLAnchorElement | null;
+
+          if (!link) {
+            return;
+          }
+
+          if (link.href.startsWith('tel:')) {
+            trackEvent('phone_click', { href: link.href, pathname: window.location.pathname });
+          }
+
+          if (link.href.includes('wa.me') || link.href.includes('api.whatsapp.com')) {
+            trackEvent('whatsapp_click', { href: link.href, pathname: window.location.pathname });
+          }
+        };
+
+        pageView();
+        document.addEventListener('astro:page-load', pageView);
+        document.addEventListener('click', trackLinkedAction);
+      }
     </script>
   </body>
 </html>

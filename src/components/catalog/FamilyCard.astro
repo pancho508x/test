@@ -14,7 +14,7 @@ const { materialCount } = Astro.props as {
 ---
 
 <a href={ROUTES.family(family.slug)} class="group overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[color:var(--color-surface)]">
-  <img src={family.image} alt={family.name} class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+  <img src={family.image} alt={family.name} class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" />
   <div class="p-5">
     <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">{family.accent}</p>
     <h3 class="mt-2 font-[var(--font-display)] text-2xl">{family.name}</h3>

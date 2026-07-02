@@ -33,7 +33,7 @@ import Card from '@/components/ui/Card.astro';
     <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-motion-reveal>
       {projects.map((project) => (
         <Card class="overflow-hidden">
-          <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" />
+          <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" loading="lazy" />
           <div class="p-5">
             <h2 class="font-[var(--font-display)] text-2xl">{project.title}</h2>
             <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{project.description}</p>

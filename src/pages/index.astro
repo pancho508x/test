@@ -33,7 +33,7 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
       <p class="max-w-lg text-sm leading-6 text-[color:var(--color-stone)]">Si ya tienes un material en mente, entra al catálogo y escribe con el nombre exacto precargado en WhatsApp.</p>
     </div>
     <div class="relative overflow-hidden rounded-3xl" data-motion-reveal>
-      <img src={images.hero[0]} alt="Macro de piedra natural con veta visible y luz lateral" class="h-full min-h-[32rem] w-full object-cover" />
+      <img src={images.hero[0]} alt="Macro de piedra natural con veta visible y luz lateral" class="h-full min-h-[32rem] w-full object-cover" loading="eager" fetchpriority="high" />
       <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-[color:rgba(30,27,24,0.78)] via-[color:rgba(30,27,24,0.18)] to-transparent p-6 text-white md:p-8">
         <p class="text-xs uppercase tracking-[0.2em] text-white/70">Selección curada</p>
         <p class="mt-2 max-w-md font-[var(--font-display)] text-2xl leading-tight md:text-3xl">Cada familia funciona como una entrada clara hacia el material correcto y una conversación más rápida.</p>
@@ -92,7 +92,7 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
         <div class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {projects.slice(0, 3).map((project) => (
         <Card class="overflow-hidden">
-          <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" />
+          <img src={project.image} alt={project.title} class="aspect-[4/5] w-full object-cover" loading="lazy" />
           <div class="p-5">
             <h3 class="font-[var(--font-display)] text-2xl">{project.title}</h3>
             <p class="mt-2 text-sm leading-6 text-[color:var(--color-stone)]">{project.description}</p>

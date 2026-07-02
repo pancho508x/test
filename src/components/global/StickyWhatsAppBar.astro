@@ -11,7 +11,7 @@ const fallbackHref = buildWhatsAppUrl(
 );
 ---
 
-<div class="sticky bottom-0 z-40 border-t border-[var(--color-line)] bg-[color:var(--color-bone)]/96 px-4 py-3 backdrop-blur">
+<div class="sticky bottom-0 z-40 min-h-16 border-t border-[var(--color-line)] bg-[color:var(--color-bone)]/96 px-4 py-3 backdrop-blur">
   <LinkButton class="mx-auto flex max-w-3xl" href={href ?? fallbackHref} target="_blank" rel="noreferrer" variant="primary">
     WhatsApp
   </LinkButton>
