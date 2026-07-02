@@ -36,5 +36,10 @@ const seo = buildSeo({
     </main>
     <SiteFooter />
     <StickyWhatsAppBar href={whatsappHref} />
+    <script>
+      import { initializeMotionLifecycle } from '@/lib/gsap-lifecycle';
+
+      initializeMotionLifecycle();
+    </script>
   </body>
 </html>

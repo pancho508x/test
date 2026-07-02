@@ -1,3 +1,8 @@
+ :root {
+  --motion-duration-base: 700ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+ }
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -11,7 +16,7 @@
 }
 
 .reveal-up {
-  animation: fade-up 0.5s ease-out both;
+  animation: fade-up var(--motion-duration-base) var(--motion-ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,12 +1,10 @@
 ---
+import BoundedCarousel from '@/components/islands/BoundedCarousel';
+
 const { images, alt } = Astro.props as {
   images: string[];
   alt: string;
 };
 ---
 
-<div class="grid gap-4 md:grid-cols-2">
-  {images.map((image) => (
-    <img src={image} alt={alt} class="aspect-[4/5] w-full rounded-2xl object-cover" />
-  ))}
-</div>
+<BoundedCarousel client:load images={images} alt={alt} />

@@ -19,7 +19,7 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
 
 <BaseLayout title={PAGE_META.home.title} description={PAGE_META.home.description} pathname={ROUTES.home} whatsappHref={homepageWhatsAppHref}>
   <section class="mx-auto grid min-h-[80svh] max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:px-8 lg:py-16">
-    <div class="space-y-6 lg:pb-8">
+    <div class="space-y-6 lg:pb-8" data-motion-reveal>
       <p class="text-xs uppercase tracking-[0.22em] text-[color:var(--color-stone)]">Natural Stone</p>
       <h1 class="max-w-2xl font-[var(--font-display)] text-5xl leading-tight md:text-7xl">Piedra natural para espacios que deben sentirse serenos, precisos y permanentes.</h1>
       <p class="max-w-xl text-base leading-8 text-[color:var(--color-stone)] md:text-lg">
@@ -31,7 +31,7 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
       </div>
       <p class="max-w-lg text-sm leading-6 text-[color:var(--color-stone)]">Si ya tienes un material en mente, entra al catálogo y escribe con el nombre exacto precargado en WhatsApp.</p>
     </div>
-    <div class="relative overflow-hidden rounded-3xl">
+    <div class="relative overflow-hidden rounded-3xl" data-motion-reveal>
       <img src={images.hero[0]} alt="Macro de piedra natural con veta visible y luz lateral" class="h-full min-h-[32rem] w-full object-cover" />
       <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-[color:rgba(30,27,24,0.78)] via-[color:rgba(30,27,24,0.18)] to-transparent p-6 text-white md:p-8">
         <p class="text-xs uppercase tracking-[0.2em] text-white/70">Selección curada</p>
@@ -40,20 +40,20 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8" data-motion-reveal>
     <SectionHeading eyebrow="Familias" title="Encuentra la dirección del material" description="Entrada rápida hacia las cuatro familias principales, cada una con su propia página indexable." />
     <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {families.map((family) => <FamilyCard family={family} />)}
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8" data-motion-reveal>
     <SectionHeading eyebrow="Confianza" title="La confianza se construye con material real, obra real y contacto directo." description="Una lectura rápida para quien llegó desde redes o recomendación y necesita validar criterio, escala y experiencia antes de escribir." />
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {business.stats.map((stat) => <StatBlock value={stat.value} label={stat.label} />)}
     </div>
     <div class="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <Card class="p-6 md:p-8">
+      <Card class="p-6 md:p-8" data-motion-reveal>
         <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Criterio comercial</p>
         <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-4xl">No vendemos una foto bonita. Vendemos una decisión material con contexto suficiente para avanzar.</h2>
         <p class="mt-4 text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
@@ -64,7 +64,7 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
           <LinkButton href={ROUTES.projects} variant="secondary">Ver proyectos</LinkButton>
         </div>
       </Card>
-      <div>
+      <div data-motion-reveal>
         <div class="flex items-center justify-between gap-4">
           <div>
             <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Proyectos</p>
@@ -87,9 +87,9 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:pb-20">
+  <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:pb-20" data-motion-reveal>
     <div class="grid gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-      <Card class="p-6 md:p-8">
+      <Card class="p-6 md:p-8" data-motion-reveal>
         <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">Contacto directo</p>
         <h2 class="mt-3 font-[var(--font-display)] text-3xl leading-tight md:text-5xl">Cuando ya viste suficiente, el siguiente paso debe ser inmediato.</h2>
         <p class="mt-4 max-w-xl text-sm leading-7 text-[color:var(--color-stone)] md:text-base">
@@ -100,7 +100,7 @@ const homepageWhatsAppHref = buildWhatsAppUrl(business.whatsappNumber, buildGene
           <LinkButton href={ROUTES.contact} variant="secondary">Ir a contacto</LinkButton>
         </div>
       </Card>
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4 sm:grid-cols-2" data-motion-reveal>
         <Card class="p-6">
           <p class="text-xs uppercase tracking-[0.2em] text-[color:var(--color-stone)]">WhatsApp</p>
           <p class="mt-3 font-[var(--font-display)] text-2xl">{business.whatsappNumber}</p>
